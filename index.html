@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz with Timer</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:400px;
+text-align:center;
+}
+
+#progressBar{
+height:10px;
+background:#334155;
+border-radius:5px;
+overflow:hidden;
+margin-bottom:15px;
+}
+
+#progress{
+height:100%;
+width:0%;
+background:#22c55e;
+}
+
+button{
+display:block;
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#334155;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#22c55e;
+}
+
+#timer{
+margin-bottom:10px;
+color:#f59e0b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🧠 Quiz with Timer</h2>
+
+<div id="progressBar"><div id="progress"></div></div>
+
+<div id="timer">Time: 10</div>
+
+<div id="question"></div>
+<div id="answers"></div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quiz = [
+{
+question:"What is JS?",
+answers:["Language","Browser","OS","DB"],
+correct:0
+},
+{
+question:"Which company created JS?",
+answers:["Google","Netscape","Apple","IBM"],
+correct:1
+},
+{
+question:"Which keyword is used?",
+answers:["int","var","dim","letx"],
+correct:1
+}
+]
+
+let current = 0
+let score = 0
+let time = 10
+let timer
+
+function loadQuestion(){
+
+clearInterval(timer)
+time = 10
+
+document.getElementById("timer").innerText = "Time: " + time
+
+let q = quiz[current]
+
+document.getElementById("question").innerText = q.question
+
+let html = ""
+q.answers.forEach((a,i)=>{
+html += `<button onclick="select(${i})">${a}</button>`
+})
+
+document.getElementById("answers").innerHTML = html
+
+updateProgress()
+
+startTimer()
+
+}
+
+function startTimer(){
+
+timer = setInterval(()=>{
+
+time--
+document.getElementById("timer").innerText = "Time: " + time
+
+if(time <= 0){
+next()
+}
+
+},1000)
+
+}
+
+function select(i){
+
+if(i === quiz[current].correct){
+score++
+}
+
+next()
+
+}
+
+function next(){
+
+clearInterval(timer)
+current++
+
+if(current < quiz.length){
+loadQuestion()
+}else{
+showResult()
+}
+
+}
+
+function updateProgress(){
+
+let percent = (current/quiz.length)*100
+document.getElementById("progress").style.width = percent + "%"
+
+}
+
+function showResult(){
+
+document.getElementById("question").innerText = "Finished 🎉"
+document.getElementById("answers").innerHTML = ""
+document.getElementById("timer").innerText = ""
+
+document.getElementById("progress").style.width = "100%"
+
+document.getElementById("result").innerText =
+"Score: " + score + "/" + quiz.length
+
+}
+
+loadQuestion()
+
+</script>
+
+</body>
+</html>
